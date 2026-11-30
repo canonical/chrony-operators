@@ -44,8 +44,8 @@ In this documentation
       - :ref:`Config time sources <how_to_setup_time_sources>`  | :ref:`Enable NTS <how_to_enable_nts>` | :ref:`Integrate with COS <how_to_integrate_with_cos>` | :ref:`Upgrade <how_to_upgrade>`
     * - Design
       - :ref:`Chrony charm architecture <reference_charm_architecture>` | :ref:`Chrony client charm architecture <reference_client_charm_architecture>`
-    * - Security
-      - :ref:`Overview <explanation_security>`
+    * - Explanation
+      - :ref:`Server and client charms <explanation_overview>` | :ref:`Security overview <explanation_security>`
 
 How this documentation is organized
 -----------------------------------
