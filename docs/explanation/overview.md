@@ -40,7 +40,7 @@ The chrony-client supports adding multiple NTP sources via the
 only one chrony-client charm may manage a machine. If you relate a
 second chrony-client application to the same machine (this needs a
 separate application name, for example `juju deploy chrony-client
-chrony-client-2`), the unit goes into a blocked state with a conflict
+chrony-client-two`), the unit goes into a blocked state with a conflict
 message.
 
 For the technical details, see
