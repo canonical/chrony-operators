@@ -18,7 +18,7 @@ server. The charm sets up no clustering or load balancing, so clients
 should use several of the units as time sources to get the benefit.
 
 The charm also supports Network Time Security (NTS) on top of plain
-NTP. Relate it to a `tls-certificates` provider and set the
+NTP. Integrate it to a `tls-certificates` provider and set the
 `server-name` option, and the charm will request a wildcard certificate
 so that every unit can announce itself individually. See
 [How to enable NTS](../how-to/enable-nts.md).
@@ -31,13 +31,13 @@ For the technical details, see
 This is a machine subordinate charm implementing the client side of the
 NTP protocol. You can deploy this and integrate with another machine
 charm to automatically set up the time according to your NTP server.
-The integration goes over the `juju-info` interface, so any principal
+The relation goes over the `juju-info` interface, so any principal
 machine charm will do.
 
 The chrony-client supports adding multiple NTP sources via the
-`sources` config option if HA support is desired (see
+`sources` configuration option if HA support is desired (see
 [Config time sources](../how-to/setup-time-sources.md)). Note that
-only one chrony-client charm may manage a machine. If you relate a
+only one chrony-client charm may manage a machine. If you integrate a
 second chrony-client application to the same machine (this needs a
 separate application name, for example `juju deploy chrony-client
 chrony-client-two`), the unit goes into a blocked state with a conflict
