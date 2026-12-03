@@ -1,5 +1,5 @@
 .. meta::
-   :description: Conceptual guides explaining the design and security of Chrony charms.
+   :description: Conceptual guides explaining the Chrony charms, their design, and their security.
 
 .. _explanation_index:
 
@@ -14,5 +14,6 @@ and concepts related to the Chrony charm.
 .. toctree::
     :maxdepth: 1
 
+    Server and client charms <overview>
     Security overview <security>
 
