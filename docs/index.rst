@@ -45,7 +45,7 @@ In this documentation
     * - Design
       - :ref:`Chrony charm architecture <reference_charm_architecture>` | :ref:`Chrony client charm architecture <reference_client_charm_architecture>`
     * - Security
-      - :ref:`Security overview <explanation_security>`
+      - :ref:`Overview <explanation_security>`
 
 How this documentation is organized
 -----------------------------------
