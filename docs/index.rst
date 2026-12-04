@@ -39,7 +39,7 @@ In this documentation
     * - 
       - 
     * - Get started
-      - :ref:`Server and client charms <explanation_overview>` | :ref:`Chrony server tutorial <tutorial_operator>` | :ref:`Chrony client tutorial <tutorial_client_operator>`
+      - :ref:`Server and client charms <explanation_overview>` | :ref:`Basic deployment tutorial <tutorial_basic_deployment>`
     * - Operations
       - :ref:`Config time sources <how_to_setup_time_sources>`  | :ref:`Enable NTS <how_to_enable_nts>` | :ref:`Integrate with COS <how_to_integrate_with_cos>` | :ref:`Upgrade <how_to_upgrade>`
     * - Design
