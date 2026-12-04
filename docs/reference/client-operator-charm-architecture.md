@@ -50,7 +50,7 @@ Juju events allow progression of the charm through its lifecycle and
 encapsulate part of the execution context of a charm. Below is a list of
 observed events for the Chrony client charm and how the charm reacts
 to each event. For more information about the charm’s lifecycle in
-general, refer to the charm’s lifecycle [documentation](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/hook/).
+general, refer to the charm’s lifecycle [documentation](https://documentation.ubuntu.com/juju/3.6/reference/hook/).
 
 ### `install`
 
