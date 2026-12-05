@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
   "chrony-shared",
-  "cryptography==50.0.2",
+  "cryptography==51.0.1",
 ]
 
 [dependency-groups]
