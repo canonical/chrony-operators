@@ -15,5 +15,4 @@ experience as you get started with the charm.
 .. toctree::
     :maxdepth: 1
 
-    Deploy the Chrony charm as an NTP server for the first time <operator-tutorial>
-    Deploy the Chrony client charm as an NTP client for the first time <client-operator-tutorial>
+    Deploy the Chrony and Chrony client charms for the first time <basic-deployment>
