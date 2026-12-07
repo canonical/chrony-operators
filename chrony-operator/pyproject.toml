@@ -9,7 +9,7 @@ requires-python = ">=3.10"
 dependencies = [
   "chrony-shared",
   "cryptography==51.0.1",
-  "ops==3.9.0",
+  "ops==3.10.1",
 ]
 
 [tool.uv]
