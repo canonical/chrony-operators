@@ -94,8 +94,8 @@ following Juju command:
     juju deploy chrony
 
 Chrony charms use another NTP server on the network as their own time source.
-Let's use Ubuntu's public timeserver as the time source in our tutorial. Run
-this Juju command to set the ``sources`` configuration of the Chrony charm.
+Let's use Ubuntu's public timeserver as the time source in our tutorial.
+Set the ``sources`` configuration of the Chrony charm with:
 
 .. code-block::
 
@@ -124,8 +124,8 @@ in the ``juju status`` output.
     Machine  State    Address        Inst id        Base          AZ           Message
     0        started  10.240.160.73  juju-b068cf-0  ubuntu@24.04  work-laptop  Running
 
-You can note down the address of the Chrony charm unit from the ``juju status``
-output above. In our example, it's ``10.240.160.73``, this value might be
+Note down the address of the Chrony charm unit from the ``juju status``
+output above. In our example, it's ``10.240.160.73``, but this value might be
 different in your deployment.
 
 Deploy the Chrony client charm
@@ -140,8 +140,8 @@ can be configured with the Chrony client charm.
 
     juju deploy ubuntu
 
-Then, we can deploy the Chrony client charm and attach it to the Ubuntu machine
-via a `Juju subordinate relation <https://documentation.ubuntu.com/juju/3.6/reference/relation/#subordinate-relation>`_
+Then, deploy the Chrony client charm and attach it to the Ubuntu machine
+via a `Juju subordinate relation <https://canonical.com/juju/docs/juju-cli/3.6/reference/relation/#subordinate-relation>`_
 using the following Juju command.
 
 .. code-block::
@@ -177,6 +177,7 @@ output.
 By default, the Chrony client charm uses Ubuntu's public NTP server and NTP
 pool for time sources. Let's change it to use the Chrony charm we just deployed
 as the time source via the ``sources`` configuration of the Chrony client charm.
+Here you'll use the address of the Chrony charm unit that you noted earlier.
 
 .. code-block::
 
