@@ -1,0 +1,15 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+version_schema: 2
+changes:
+  - title: Added Ubuntu 26.04 support to the chrony charm
+    author: Weii Wang
+    type: minor
+    description: The chrony charm now builds for the ubuntu@26.04 base in addition to the existing ubuntu@24.04 base.
+    urls:
+      pr:
+      related_doc:
+      related_issue:
+    visibility: public
+    highlight: false

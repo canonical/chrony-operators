@@ -39,7 +39,7 @@ def test_upgrade(juju: jubilant.Juju, charm_paths: dict[str, CharmPathList]):
     sources_before = juju.ssh("chrony/0", "ls /etc/apt/sources.list.d/")
     assert "chrony-charm" in sources_before
 
-    juju.refresh("chrony", path=charm_paths["chrony"].path)
+    juju.refresh("chrony", path=charm_paths["chrony"]["ubuntu@24.04"])
     # The refresh returns while the application is still active from before the
     # upgrade, so wait for the upgrade hooks (which run _do_install and remove
     # the legacy PPA) to start before waiting for the application to settle
