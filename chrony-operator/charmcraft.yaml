@@ -84,6 +84,11 @@ parts:
     plugin: dump
     organize:
       "*": files/
+  changelog:
+    source: ./
+    plugin: dump
+    stage:
+      - changelog.md
   patches:
     source: ../patches
     plugin: dump
