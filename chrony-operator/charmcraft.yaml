@@ -69,10 +69,9 @@ provides:
   cos-agent:
     interface: cos_agent
 
-base: ubuntu@24.04
-build-base: ubuntu@24.04
 platforms:
-  amd64:
+  ubuntu@26.04:amd64:
+  ubuntu@24.04:amd64:
 parts:
   charm:
     source: ..
@@ -85,6 +84,11 @@ parts:
     plugin: dump
     organize:
       "*": files/
+  changelog:
+    source: ./
+    plugin: dump
+    stage:
+      - changelog.md
   patches:
     source: ../patches
     plugin: dump

@@ -4,11 +4,13 @@
 """Integration tests."""
 
 import logging
+import pathlib
 import ssl
 from collections.abc import Callable
 
 import jubilant
 import pytest
+import yaml
 from opcli.pytest_plugin import CharmPathList
 
 from tests.integration.utils import (
@@ -19,22 +21,47 @@ from tests.integration.utils import (
 )
 
 JUJU_WAIT_TIMEOUT = 20 * 60  # 20 minutes
-CHRONY_APP = "chrony"
+CHRONY_CHARM = "chrony"
 SELF_SIGNED_CERTIFICATES_APP = "self-signed-certificates"
+_CHARMCRAFT_YAML = pathlib.Path(__file__).parents[2] / "chrony-operator" / "charmcraft.yaml"
 logger = logging.getLogger(__name__)
 
 
+def _supported_bases() -> list[str]:
+    """Get the amd64 bases declared in the chrony charmcraft.yaml.
+
+    Returns:
+        Sorted list of bases, e.g. ["ubuntu@24.04", "ubuntu@26.04"].
+    """
+    platforms = yaml.safe_load(_CHARMCRAFT_YAML.read_text(encoding="utf-8"))["platforms"]
+    return sorted(
+        {base for base, _, arch in (name.partition(":") for name in platforms) if arch == "amd64"}
+    )
+
+
+@pytest.fixture(scope="module", name="chrony_base", params=_supported_bases())
+def chrony_base_fixture(request: pytest.FixtureRequest, charm_paths: dict[str, CharmPathList]):
+    """The chrony charm base under test; skipped if no charm was built for it."""
+    if request.param not in charm_paths[CHRONY_CHARM].bases:
+        pytest.skip(f"no chrony charm built for {request.param}")
+    return request.param
+
+
 @pytest.fixture(scope="module", name="chrony_app")
-def chrony_app_fixture(juju: jubilant.Juju, charm_paths: dict[str, CharmPathList]) -> str:
-    """Deploy the chrony charm and return its application name."""
+def chrony_app_fixture(
+    juju: jubilant.Juju, chrony_base: str, charm_paths: dict[str, CharmPathList]
+) -> str:
+    """Deploy the chrony charm for the base under test and return its application name."""
+    app = f"chrony-{chrony_base.partition('@')[2].replace('.', '')}"
     juju.wait_timeout = JUJU_WAIT_TIMEOUT
     juju.deploy(
-        charm_paths[CHRONY_APP].path,
-        app=CHRONY_APP,
+        charm_paths[CHRONY_CHARM][chrony_base],
+        app=app,
+        base=chrony_base,
         constraints={"virt-type": "virtual-machine"},
     )
     juju.wait(jubilant.all_agents_idle, timeout=JUJU_WAIT_TIMEOUT)
-    return CHRONY_APP
+    return app
 
 
 @pytest.fixture(scope="module", name="self_signed_certificates_app")
@@ -46,11 +73,11 @@ def self_signed_certificates_app_fixture(juju: jubilant.Juju) -> str:
 
 
 @pytest.fixture(name="get_unit_ips")
-def get_unit_ips_fixture(juju: jubilant.Juju) -> Callable[..., list[str]]:
-    """A function to get unit ips of a charm application."""
+def get_unit_ips_fixture(juju: jubilant.Juju, chrony_app: str) -> Callable[..., list[str]]:
+    """A function to get unit ips of a charm application, defaulting to the chrony app."""
 
-    def _get_unit_ips(name: str = CHRONY_APP) -> list[str]:
-        units = juju.status().get_units(name)
+    def _get_unit_ips(name: str | None = None) -> list[str]:
+        units = juju.status().get_units(name or chrony_app)
         return [
             units[key].public_address for key in sorted(units, key=lambda n: int(n.split("/")[-1]))
         ]
@@ -73,7 +100,6 @@ def test_build_and_deploy(juju: jubilant.Juju, chrony_app: str):
     juju.wait(_active_and_idle)
 
 
-@pytest.mark.usefixtures("chrony_app")
 def test_ntp_server(get_unit_ips: Callable[..., list[str]]):
     """
     arrange: set up the chrony charm with a specific NTP source configuration.
@@ -124,8 +150,9 @@ def test_nts_certificates_configuration(
     assert: confirm that the SANs in the retrieved certificates match configured server name.
     """
     cert = gen_tls_certificate("config.test.net")
-    secret_uri = juju.add_secret("test-cert", {"cert": cert.cert_pem, "key": cert.key_pem})
-    juju.grant_secret("test-cert", chrony_app)
+    secret_name = f"{chrony_app}-test-cert"
+    secret_uri = juju.add_secret(secret_name, {"cert": cert.cert_pem, "key": cert.key_pem})
+    juju.grant_secret(secret_name, chrony_app)
     juju.config(
         chrony_app, {"nts-certificates": str(secret_uri), "sources": "ntp://ntp.ubuntu.com"}
     )
@@ -137,7 +164,7 @@ def test_nts_certificates_configuration(
         assert get_sans(remote_cert) == [cert.server_name]
 
     cert = gen_tls_certificate("config.test.org")
-    juju.update_secret("test-cert", {"cert": cert.cert_pem, "key": cert.key_pem})
+    juju.update_secret(secret_name, {"cert": cert.cert_pem, "key": cert.key_pem})
     juju.wait(_active_and_idle, delay=2, successes=30)
     for unit_ip in get_unit_ips():
         remote_cert = get_tls_certificates(
